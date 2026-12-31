@@ -1,0 +1,37 @@
+[package]
+name = "skills"
+version = "1.13.1"
+edition = "2021"
+license = "MIT"
+description = "Rust port of the open agent skills ecosystem CLI (vercel-labs/skills)"
+
+[[bin]]
+name = "skills"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+dirs = "5"
+flate2 = "1"
+globset = "0.4"
+hex = "0.4"
+is-terminal = "0.4"
+percent-encoding = "2"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+sha2 = "0.10"
+tar = "0.4"
+thiserror = "1"
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+ureq = { version = "2", features = ["json"] }
+url = "2"
+walkdir = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"
